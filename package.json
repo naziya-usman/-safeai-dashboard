@@ -1,0 +1,23 @@
+{
+  "name": "safeai-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SafeAI operations usage dashboard",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace @safeai/backend",
+    "dev:frontend": "npm run dev --workspace @safeai/frontend",
+    "build": "npm run build --workspace @safeai/frontend",
+    "start": "npm run start --workspace @safeai/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
